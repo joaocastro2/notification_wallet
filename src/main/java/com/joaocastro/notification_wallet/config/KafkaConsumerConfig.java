@@ -21,7 +21,7 @@ public class KafkaConsumerConfig {
         StringJsonMessageConverter converter = new StringJsonMessageConverter(objectMapper);
         DefaultJackson2JavaTypeMapper typeMapper = new DefaultJackson2JavaTypeMapper();
         typeMapper.setTypePrecedence(Jackson2JavaTypeMapper.TypePrecedence.INFERRED);
-        typeMapper.addTrustedPackages("*");
+        typeMapper.addTrustedPackages("com.joaocastro.notification_wallet.dto");
         converter.setTypeMapper(typeMapper);
         return converter;
     }

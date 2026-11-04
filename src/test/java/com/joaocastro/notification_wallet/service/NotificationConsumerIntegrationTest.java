@@ -3,6 +3,8 @@ package com.joaocastro.notification_wallet.service;
 import com.joaocastro.notification_wallet.dto.TransactionCreatedEvent;
 import com.joaocastro.notification_wallet.dto.TransactionType;
 import com.joaocastro.notification_wallet.dto.UserCreatedEvent;
+import com.joaocastro.notification_wallet.model.TransactionCreatedNotification;
+import com.joaocastro.notification_wallet.model.UserCreatedNotification;
 import com.joaocastro.notification_wallet.strategy.AssetTransactionEmailStrategy;
 import com.joaocastro.notification_wallet.strategy.UserCreatedEmailStrategy;
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -68,9 +70,9 @@ class NotificationConsumerIntegrationTest {
         rawTemplate.send("user-created-topic", userId.toString(), jsonPayload);
 
         await().atMost(Duration.ofSeconds(10)).untilAsserted(() -> {
-            ArgumentCaptor<UserCreatedEvent> captor = ArgumentCaptor.forClass(UserCreatedEvent.class);
+            ArgumentCaptor<UserCreatedNotification> captor = ArgumentCaptor.forClass(UserCreatedNotification.class);
             verify(userCreatedEmailStrategy).sendEmail(captor.capture());
-            UserCreatedEvent captured = captor.getValue();
+            UserCreatedNotification captured = captor.getValue();
             assertThat(captured.userId()).isEqualTo(userId);
             assertThat(captured.userName()).isEqualTo("Carlos Silva");
             assertThat(captured.userMail()).isEqualTo("carlos@example.com");
@@ -102,9 +104,9 @@ class NotificationConsumerIntegrationTest {
         rawTemplate.send("transaction-created-topic", "PETR4", jsonPayload);
 
         await().atMost(Duration.ofSeconds(10)).untilAsserted(() -> {
-            ArgumentCaptor<TransactionCreatedEvent> captor = ArgumentCaptor.forClass(TransactionCreatedEvent.class);
+            ArgumentCaptor<TransactionCreatedNotification> captor = ArgumentCaptor.forClass(TransactionCreatedNotification.class);
             verify(assetTransactionEmailStrategy).sendEmail(captor.capture());
-            TransactionCreatedEvent captured = captor.getValue();
+            TransactionCreatedNotification captured = captor.getValue();
             assertThat(captured.transactionId()).isEqualTo(transactionId);
             assertThat(captured.assetSymbol()).isEqualTo("PETR4");
             assertThat(captured.type()).isEqualTo(TransactionType.BUY);

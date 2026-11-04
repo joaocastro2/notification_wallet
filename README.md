@@ -149,6 +149,8 @@ Para executar:
 src/main/java/com/joaocastro/notification_wallet/
 ├── config/       # Conversão de mensagens e tratamento de erros do Kafka
 ├── dto/          # Eventos e tipos de transação
+├── mapper/       # Conversão dos contratos Kafka para o modelo interno
+├── model/        # Dados internos usados pelo processamento
 ├── service/      # Consumidor dos tópicos Kafka
 └── strategy/     # Estratégias de envio e composição dos e-mails
 
@@ -157,7 +159,7 @@ src/main/resources/
 └── templates/    # Templates HTML utilizados pelo serviço
 ```
 
-O build e a aplicação executável estão configurados na raiz do repositório. O diretório `notification-service/` atualmente contém templates auxiliares, mas eles não são os templates carregados pela configuração efetiva da aplicação.
+O build, a aplicação executável e os templates carregados estão configurados na raiz do repositório. Os contratos Kafka em `dto/` são convertidos para o modelo interno em `model/` antes de chegar às estratégias de e-mail.
 
 ## Limitações conhecidas
 
