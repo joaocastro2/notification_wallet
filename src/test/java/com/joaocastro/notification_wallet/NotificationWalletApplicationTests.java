@@ -14,6 +14,7 @@ class NotificationWalletApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// Teste de carregamento do contexto da aplicação
 	}
 
 }
